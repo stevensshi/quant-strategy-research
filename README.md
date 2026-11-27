@@ -16,7 +16,7 @@ here was traded with real money.
 | US index-event and related flow strategies: research summary | 60 strategies, 414 distinct versions, training period 2017-2024 | [`index-events/us_index_events_summary_report.html`](index-events/us_index_events_summary_report.html) |
 | Month-end stock/bond rebalancing (SPY against TLT) | One rule, 25 versions tested; training 2017-2024, older history 2003-2014, validation 2025, test 2026 | [`month-end-stock-bond/month_end_stock_bond_report.html`](month-end-stock-bond/month_end_stock_bond_report.html) |
 | Four-strategy combined book | One account running four rules together, and each of the four; training 2017-2024, validation 2025 | [`combined-book/combined_book_report.html`](combined-book/combined_book_report.html) |
-| US stock momentum book | 50 long and 50 short of 800 liquid stocks, monthly; training 2017-2024, two out-of-sample reads to October 2026 | [`momentum/momentum_book_report.html`](momentum/momentum_book_report.html) |
+| US stock momentum book | 50 long and 50 short of 800 liquid stocks, monthly; training 2017-2024, two out-of-sample reads to October 2026, both inconclusive; exit rules on QQQ, a QQQ-core combination | [`momentum/momentum_book_report.html`](momentum/momentum_book_report.html) |
 
 Each report is one self-contained HTML file (the first is about 2.8 MB, the others 0.1 to 0.2 MB).
 GitHub shows them as source: download the repository and open the files in a browser. The
@@ -169,17 +169,23 @@ test-period read follows an "unclear" label.
 
 At each month-end, rank the 800 most-traded US stocks by their return from twelve months ago
 to one month ago; buy the top 50 and short the bottom 50, sized to a volatility budget, with a
-stop on shorts and a cap on doubled winners.
+stop on shorts and a cap on doubled winners. The report also covers a QQQ core with this book
+on top, seven exit rules for an index holding, and how professional investors handle crash risk.
 
 | Sample | Result |
 |---|---|
-| Training 2017-2024 | net Sharpe 0.87, $446,425 a year, maximum drawdown −$560,892 (18.7 % of the account); verdict Passes, 0.043 above the threshold for 57 versions (deflated Sharpe ratio 54.8 %) |
-| First read, 2025 | t 1.36 over 12 rebalance dates; label "unclear" |
-| Second read, January 2025 to October 2026 | t 1.13 over 22 dates (12 of them the 2025 dates already read); the 10 new dates of 2026 gave t −0.15 |
+| Training 2017-2024 | net Sharpe 0.87, $446,425 a year, maximum drawdown −$560,892 (18.7 % of the account); verdict Passes, 0.043 above the threshold for 57 versions; deflated Sharpe ratio 66.6 % at its own 26 versions (threshold 0.71); 54.8 % at 57, 52.4 % at 67 and 50.6 % at 76 versions |
+| First read, 2025 | t 1.36 over 12 rebalance dates; outcome inconclusive |
+| Second read, January 2025 to October 2026 | t 1.13 over 22 dates (12 of them the 2025 dates already read); the 10 new dates of 2026 gave t −0.15; outcome inconclusive |
+| QQQ core 70 % + 0.75 × the book | missed its own training test (information ratio 0.39 against 0.5); $213,993 ahead of QQQ over the second read, all of it from 2025, which was seen before the combination was chosen (−$7,149 in 2026 alone); net Sharpe 0.806 against 0.866 for QQQ (0.620 against 0.838 in 2026), with a deeper maximum drawdown (−27.5 % against −24.9 %; in 2026 −19.7 % against −12.2 %) |
+| Exit rules on QQQ | none taken further: on the decision series 16 of 18 rule and re-entry combinations met the first drop criterion, 1 more was dropped by the single-episode test, and the one kept (month-start stop: back in after five closes above the 200-day average) did not carry over to the other series |
 
-The study is continuing; the report is a snapshot. It states where the result is thin: one
-trade and the doubled winners carry most of the profit, the short side lost money in total, and
-at the high cost tier the verdict would be Rejected.
+Where the result is thin: one trade and the doubled winners carry most of the profit, the
+short side lost money in total, at the high cost tier the verdict would be Rejected, and at a
+10 % borrow fee the net Sharpe ratio falls to 0.68 and the second read's t to 0.83. On the
+10 rebalance dates of 2026 the book averaged −49 basis points per date. The next step under the rules is paper
+tracking; nothing was traded with real money. Earlier files of the study call the outcome
+"inconclusive" by another name; the report explains the outcome words.
 
 ## How to read the report
 
