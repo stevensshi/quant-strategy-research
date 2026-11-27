@@ -2,7 +2,9 @@
 
 Research write-ups of systematic US equity strategies. Each report states what was tested, the
 fixed criteria every version was screened against, what passed, what was rejected and why, and
-what happened out of sample.
+what happened out of sample. The later reports follow one outline: summary, why it might work,
+exact trade rules with worked examples, criteria and verdict, performance, every version tested,
+robustness checks, out-of-sample reads, execution assumptions, known weaknesses.
 
 No market data is included. Results are from backtests on licensed minute-bar data; nothing
 here was traded with real money.
@@ -12,9 +14,13 @@ here was traded with real money.
 | Report | Scope | File |
 |---|---|---|
 | US index-event and related flow strategies: research summary | 60 strategies, 414 distinct versions, training period 2017-2024 | [`index-events/us_index_events_summary_report.html`](index-events/us_index_events_summary_report.html) |
+| Month-end stock/bond rebalancing (SPY against TLT) | One rule, 25 versions tested; training 2017-2024, older history 2003-2014, validation 2025, test 2026 | [`month-end-stock-bond/month_end_stock_bond_report.html`](month-end-stock-bond/month_end_stock_bond_report.html) |
+| Four-strategy combined book | One account running four rules together, and each of the four; training 2017-2024, validation 2025 | [`combined-book/combined_book_report.html`](combined-book/combined_book_report.html) |
+| US stock momentum book | 50 long and 50 short of 800 liquid stocks, monthly; training 2017-2024, two out-of-sample reads to October 2026 | [`momentum/momentum_book_report.html`](momentum/momentum_book_report.html) |
 
-The report is one self-contained HTML file (about 2.8 MB). GitHub shows it as source: download
-it and open it in a browser.
+Each report is one self-contained HTML file (the first is about 2.8 MB, the others 0.1 to 0.2 MB).
+GitHub shows them as source: download the repository and open the files in a browser. The
+overview links to the three later reports by relative path.
 
 ## US index-event and related flow strategies
 
@@ -113,13 +119,75 @@ of the 111 entries, is ignored.
 (volatility-scaled sizing, a stop-loss) can only be tested on events after October 2026. The
 strategy is on paper only.
 
+## Strategies tested after the overview (reports of 2026-11-28)
+
+The overview was closed on 2026-11-23. Five more items were tested afterwards; the overview lists
+them in its section "Strategies tested after this report". Two were rejected at the screen
+(dividend pay-date reinvestment, and the quarterly reset of the S&P 500 equal-weight index).
+Three have their own reports. All figures are backtests on a $3,000,000 reference account, net of
+estimated costs.
+
+### Month-end stock/bond rebalancing
+
+Five trading days before each month-end, sell whichever of SPY (S&P 500 ETF) and TLT (20+ year
+Treasury ETF) has returned more since the previous month-end and buy the other; close both at
+the month-end. The idea: funds with fixed stock/bond weights rebalance around the month-end.
+
+| Sample | Month-ends | Result |
+|---|---|---|
+| Training 2017-2024 | 96 | net Sharpe 0.87, $92,259 a year, t 2.53; verdict Combined book only |
+| Older history 2003-2014 (daily closes) | 127 | net Sharpe 0.77, t 2.56 |
+| Validation 2025 (read once) | 12 | t 0.16; label "unclear" |
+| Test January-October 2026 (read once) | 10 | mean −$10,825 per month-end, t −2.17; label "stop" |
+
+Under the decision rule written before the out-of-sample reads, the rule is closed as a
+stand-alone candidate. 25 versions of the trade were tested; at that count the deflated Sharpe
+ratio of the training result is 0.63. The report gives the mechanism checks (placebo calendars,
+a shuffle test of the signal, which leg earns) and where they stopped holding.
+
+### Four-strategy combined book
+
+One account runs four rules and sizes each day's orders together: a month-end stock/bond gap
+trade, a monthly rotation between risk and defensive ETFs, same-day purchases of large stocks
+that gap down at the open without news, and short sales of recent IPOs before their lock-up
+expires.
+
+| | Training 2017-2024 | Validation 2025 (read once) |
+|---|---|---|
+| Net Sharpe ratio (marked daily) | 1.57 | 0.44 |
+| Annual net profit | $296,840 | $111,316 |
+| Maximum drawdown | −$309,248 (10.3 % of the account) | −$290,660 |
+| Verdict or label | Passes (deflated Sharpe ratio 97.7 % at 92 versions, 97.4 % at 104) | "unclear" (t −0.11 over 45 entry dates) |
+
+In the validation year one member, the gap-down buy, lost $179,239 a year at its own size. Each
+member alone is weak: three of the four are below the multiple-testing threshold at the later
+count of 104 versions. The members were chosen on the same training data that measures the
+book, so the training figure is an upper estimate. Under the rule written before the read, no
+test-period read follows an "unclear" label.
+
+### US stock momentum book
+
+At each month-end, rank the 800 most-traded US stocks by their return from twelve months ago
+to one month ago; buy the top 50 and short the bottom 50, sized to a volatility budget, with a
+stop on shorts and a cap on doubled winners.
+
+| Sample | Result |
+|---|---|
+| Training 2017-2024 | net Sharpe 0.87, $446,425 a year, maximum drawdown −$560,892 (18.7 % of the account); verdict Passes, 0.043 above the threshold for 57 versions (deflated Sharpe ratio 54.8 %) |
+| First read, 2025 | t 1.36 over 12 rebalance dates; label "unclear" |
+| Second read, January 2025 to October 2026 | t 1.13 over 22 dates (12 of them the 2025 dates already read); the 10 new dates of 2026 gave t −0.15 |
+
+The study is continuing; the report is a snapshot. It states where the result is thin: one
+trade and the doubled winners carry most of the profit, the short side lost money in total, and
+at the high cost tier the verdict would be Rejected.
+
 ## How to read the report
 
-The report opens with the screening criteria and a glossary (event-day notation, cost tiers,
+The overview opens with the screening criteria and a glossary (event-day notation, cost tiers,
 the hedge tickers, N, SR₀, the probabilistic and deflated Sharpe ratios, minimum track record
 length). It then gives one row per strategy and one tear sheet per strategy: hypothesis, trade
 definition, performance, per-year table, every version tested with the rule and number that
 decided its verdict, and known data problems.
 
-File paths in the report's "Reproducibility" section refer to the private research repository
+File paths in each report's "Reproducibility" section refer to the private research repository
 that holds the code and data pipeline.
