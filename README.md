@@ -174,7 +174,7 @@ on top, seven exit rules for an index holding, and how professional investors ha
 
 | Sample | Result |
 |---|---|
-| Training 2017-2024 | net Sharpe 0.87, $446,425 a year, maximum drawdown −$560,892 (18.7 % of the account); verdict Passes, 0.043 above the threshold for 57 versions; deflated Sharpe ratio 66.6 % at its own 26 versions (threshold 0.71); 54.8 % at 57, 52.4 % at 67 and 50.6 % at 76 versions |
+| Training 2017-2024 | net Sharpe 0.87, $446,425 a year, maximum drawdown −$560,892 (18.7 % of the account); verdict Passes, 0.043 above the threshold for 57 versions; deflated Sharpe ratio 66.6 % at its own 26 versions (threshold 0.71); 54.8 % at 57, 52.4 % at 67 and 50.3 % at 78 versions |
 | First read, 2025 | t 1.36 over 12 rebalance dates; outcome inconclusive |
 | Second read, January 2025 to October 2026 | t 1.13 over 22 dates (12 of them the 2025 dates already read); the 10 new dates of 2026 gave t −0.15; outcome inconclusive |
 | QQQ core 70 % + 0.75 × the book | missed its own training test (information ratio 0.39 against 0.5); $213,993 ahead of QQQ over the second read, all of it from 2025, which was seen before the combination was chosen (−$7,149 in 2026 alone); net Sharpe 0.806 against 0.866 for QQQ (0.620 against 0.838 in 2026), with a deeper maximum drawdown (−27.5 % against −24.9 %; in 2026 −19.7 % against −12.2 %) |
