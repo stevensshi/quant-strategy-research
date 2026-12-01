@@ -187,17 +187,17 @@ on top, seven exit rules for an index holding, and how professional investors ha
 
 | Sample | Result |
 |---|---|
-| Training 2017-2024 | net Sharpe 0.87, net CAGR 14.71 %, ending NAV $8,975,167, maximum drawdown −15.6 % from the running NAV peak; verdict Passes, 0.043 above the threshold for 57 versions; deflated Sharpe ratio 66.6 % at its own 26 versions (threshold 0.71); 54.8 % at 57, 52.4 % at 67 and 50.3 % at 78 versions |
-| First read, 2025 | t 1.36 over 12 rebalance dates; outcome inconclusive |
+| Training 2017-2024 | net Sharpe 0.92, net CAGR 14.71 %, ending NAV $8,975,167, maximum drawdown −15.6 % from the running NAV peak; verdict Passes, 0.100 above the threshold of 0.82 for 57 versions; deflated Sharpe ratio 72.1 % at its own 26 versions (threshold 0.71); 61.0 % at 57, 58.7 % at 67 and 56.5 % at 78 versions |
+| First read, 2025 | net return 18.3 %, net Sharpe 0.89; t 1.36 over 12 rebalance dates; outcome inconclusive |
 | Second read, January 2025 to October 2026 | t 1.13 over 22 dates (12 of them the 2025 dates already read); the 10 new dates of 2026 gave t −0.15; outcome inconclusive |
-| QQQ core 70 % + 0.75 × the book | missed its own training test (information ratio 0.39 against 0.5); 7.42 points ahead of QQQ total return over the second read, 7.11 of them from 2025, which was seen before the combination was chosen (−0.46 points in 2026 alone); net Sharpe 0.806 against 0.866 for QQQ (0.620 against 0.838 in 2026), with a deeper maximum drawdown (−27.5 % against −24.9 %; in 2026 −19.7 % against −12.2 %) |
+| QQQ core 70 % + 0.75 × the book | missed its own training test (information ratio 0.36 against 0.5); 7.42 points ahead of QQQ total return over the second read, 7.11 of them from 2025, which was seen before the combination was chosen (−0.46 points in 2026 alone); net Sharpe 0.85 against 0.87 for QQQ (0.65 against 0.80 in 2026), with a deeper maximum drawdown from the running NAV peak (−24.8 % against −22.8 %; in 2026 −18.0 % against −12.0 %) |
 | Exit rules on QQQ | none taken further: on the decision series 16 of 18 rule and re-entry combinations met the first drop criterion, 1 more was dropped by the single-episode test, and the one kept (month-start stop: back in after five closes above the 200-day average) did not carry over to the other series |
 
 Where the result is thin: one trade and the doubled winners carry most of the profit, the
-short side lost money in total, at the high cost tier the verdict would be Rejected, and at a
-10 % borrow fee the net Sharpe ratio falls to 0.68 and the second read's t to 0.83. On the
-10 rebalance dates of 2026 the book averaged −49 basis points per date. The next step under the rules is paper
-tracking; nothing was traded with real money. Earlier files of the study call the outcome
+short side lost money in total, at the high cost tier the net Sharpe ratio falls to 0.71 and the
+verdict would be Below multiple-testing threshold, and at a 10 % borrow fee the second read's t
+falls to 0.83. On the 10 rebalance dates of 2026 the book averaged −49 basis points per date.
+The next step under the rules is paper tracking; nothing was traded with real money. Earlier files of the study call the outcome
 "inconclusive" by another name; the report explains the outcome words.
 
 ## How to read the reports
